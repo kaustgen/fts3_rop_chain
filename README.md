@@ -1,4 +1,4 @@
-SELECT id, name, description, department FROM employees WHERE name= 'Alice' 
+Alice' 
 
 UNION ALL 
 
