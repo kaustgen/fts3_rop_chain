@@ -41,8 +41,8 @@ FROM (
             ) as reversed
         ),
     
-    memory_scanner(u64_leak, image_base, magic, extra, iter) AS (
-        SELECT u64_leak, u64_leak, 0, NULL, 0 FROM seed
+    memory_scanner(u64_leak, image_base, magic, iter) AS (
+        SELECT u64_leak, u64_leak, 0, 0 FROM seed
 
         UNION ALL
 
@@ -69,7 +69,6 @@ FROM (
                 )
                 SELECT hex(fts3_tokenizer('simple', result)) FROM pack WHERE i = 8
             ) LIKE '7F454C46%' THEN 1 ELSE 0 END, 
-            NULL, 
             iter + 1 -- the one difference
         FROM memory_scanner
         WHERE magic = 0 AND image_base > (u64_leak - 20971529)
