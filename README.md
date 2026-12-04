@@ -61,7 +61,7 @@ FROM (
                 ))) 
             ) LIKE '7F454C46%' THEN 1 
             ELSE 0 
-        END, iter + 1
+        END, iter -- the one difference
         FROM memory_scanner
         WHERE magic = 0 AND image_base > (u64_leak - 20971529)
     )
